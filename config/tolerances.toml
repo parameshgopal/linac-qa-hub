@@ -1,33 +1,31 @@
-# ILLUSTRATIVE tolerance and action levels for the simulator and demo.
-# They are placeholders, NOT clinical values. Before using real data, replace
-# them with the values from AAPM TG-142 (and its updates) and your clinic's own
-# QA policy.
-#
-# tolerance = warning level (investigate soon)
-# action    = action level (stop and act)
+# Tolerance and action levels for the simulator and demo.
+# Tolerances: AAPM TG-142 (Klein et al., Med Phys 2009;36(9):4197), IMRT-capable, non-SRS/SBRT column.
+# Daily-frequency values are used where available because the simulator produces daily readings.
+# Action levels: project assumption = 1.5 x tolerance. Not a TG-142 value; replace with clinic policy.
+# tolerance = warning level (investigate soon); action = stop and act.
 # Both are compared against the absolute value of the measurement.
 
 [output_dev_pct]
-description = "Daily output constancy, % deviation from baseline"
-tolerance = 2.0
-action = 3.0
+description = "Daily X-ray output constancy, % deviation from baseline"
+tolerance = 3.0   # TG-142 Table I p. 4199 (daily). Monthly check is 2%, Table II p. 4200
+action = 4.5
 
 [symmetry_dev_pct]
-description = "Beam symmetry, % deviation from baseline"
-tolerance = 1.0
-action = 2.0
-
-[mlc_picket_max_mm]
-description = "MLC picket-fence maximum leaf position error, mm"
-tolerance = 0.8
-action = 1.0
-
-[laser_offset_mm]
-description = "Room laser alignment offset, mm"
-tolerance = 1.0
+description = "Photon beam profile constancy / symmetry, % change from baseline"
+tolerance = 1.0   # TG-142 Table II p. 4200 (annual symmetry change also 1%, Table III p. 4201)
 action = 1.5
 
+[mlc_picket_max_mm]
+description = "MLC leaf position accuracy (IMRT), mm"
+tolerance = 1.0   # TG-142 Table V p. 4202 (picket fence itself is qualitative)
+action = 1.5
+
+[laser_offset_mm]
+description = "Room laser localization offset, mm"
+tolerance = 1.5   # TG-142 Table I p. 4199, IMRT column
+action = 2.25
+
 [kv_shift_mm]
-description = "kV imaging-to-isocenter shift, mm"
-tolerance = 1.5
-action = 2.0
+description = "kV imaging to treatment coordinate coincidence, mm"
+tolerance = 2.0   # TG-142 Table VI p. 4203, non-SRS/SBRT column
+action = 3.0

@@ -37,7 +37,7 @@ MACHINES = ("LA1", "LA2")
 #   spike: single-day outlier of `size` (a transient, NOT a real trend)
 DEFAULT_EVENTS: list[dict] = [
     {"machine": "LA1", "parameter": "output_dev_pct", "kind": "drift", "start_day": 100, "rate": 0.025},
-    {"machine": "LA2", "parameter": "kv_shift_mm", "kind": "drift", "start_day": 140, "rate": 0.014},
+    {"machine": "LA2", "parameter": "kv_shift_mm", "kind": "drift", "start_day": 140, "rate": 0.03},
     {"machine": "LA1", "parameter": "mlc_picket_max_mm", "kind": "step", "start_day": 190, "size": 0.75},
     {"machine": "LA2", "parameter": "laser_offset_mm", "kind": "spike", "start_day": 80, "size": 2.6},
 ]
