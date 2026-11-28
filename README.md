@@ -2,13 +2,13 @@
 
 A Python/SQL tool that turns daily linac QA measurements into trend analysis, early drift warnings, and auto-generated monthly QA reports.
 
-> **Research/portfolio tool. Not for clinical use.** Built on simulated data. Tolerance levels are illustrative and must be replaced with AAPM TG-142 values and your clinic's policy before any real use.
+> **Research/portfolio tool. Not for clinical use.** Built on simulated data. Tolerance levels follow AAPM TG-142 (IMRT-capable, non-SRS/SBRT column); action levels are a project assumption (1.5 x tolerance) and must be replaced with your clinic's policy before any real use.
 
 ## Why this exists
 Medical physics teams spend a lot of time collecting QA results, checking them against tolerances, and writing summaries. This project automates the repetitive part so a physicist can review instead of assemble. It is meant to sit on top of exported QA data (for example, QATrack+ style exports) rather than replace those systems.
 
 ## Status
-- [ ] Stage 1: Simulator, tests, demo plot (done); TG-142 tolerance values (in progress)
+- [x] Stage 1: Simulator, tests, demo plot, TG-142 tolerance values
 - [ ] Stage 2: SQL schema and loader
 - [ ] Stage 3: Tolerance engine (pass / warning / action)
 - [ ] Stage 4: Drift detection (EWMA and CUSUM)
@@ -62,7 +62,7 @@ Because the truth is known, detection quality can be measured (Stage 6).
 
 ## Layout
 ```
-config/tolerances.toml   tolerance and action levels (illustrative for now)
+config/tolerances.toml   TG-142 tolerances; action = 1.5 x tolerance (assumption)
 src/linac_qa/            package code (simulate.py now; db, engine, report later)
 tests/                   pytest
 scripts/                 plotting and helper scripts
@@ -72,5 +72,6 @@ data/simulated/          generated data (simulated only)
 
 ## Limitations
 - Simulated data only; no real clinic or patient data is used.
-- Tolerance and action levels are illustrative until replaced with TG-142 values and local policy.
+- Tolerances come from AAPM TG-142; action levels are a project assumption and are not clinical policy.
 - Not validated for clinical use and must not be used for clinical decisions.
+
