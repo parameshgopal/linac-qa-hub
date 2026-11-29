@@ -9,7 +9,7 @@ Medical physics teams spend a lot of time collecting QA results, checking them a
 
 ## Status
 - [x] Stage 1: Simulator, tests, demo plot, TG-142 tolerance values
-- [ ] Stage 2: SQL schema and loader
+- [x] Stage 2: SQL schema and loader
 - [ ] Stage 3: Tolerance engine (pass / warning / action)
 - [ ] Stage 4: Drift detection (EWMA and CUSUM)
 - [ ] Stage 5: AI-model monitoring module (simulated Dice-score drift)
